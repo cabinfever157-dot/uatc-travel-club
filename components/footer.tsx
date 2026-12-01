@@ -1,7 +1,9 @@
 "use client";
 
+import { AccountLink } from "@/components/club-auth";
+
 import { TravelStripe } from "@/components/brand";
-import { CTA_URL, SIGN_IN_URL } from "@/lib/uatc";
+import { CTA_URL } from "@/lib/uatc";
 
 const footerLinks = [
   { id: "travel", label: "Search Travel" },
@@ -41,13 +43,7 @@ export function Footer() {
               >
                 Join
               </a>
-              <a
-                href={SIGN_IN_URL}
-                onClick={(e) => SIGN_IN_URL === "#" && e.preventDefault()}
-                className="font-display uppercase tracking-wider text-sm text-cream/80 border border-cream/25 px-5 py-2.5 rounded-sm hover:border-cream/60 transition-colors duration-500"
-              >
-                Sign In
-              </a>
+              <AccountLink className="font-display uppercase tracking-wider text-sm text-cream/80 border border-cream/25 px-5 py-2.5 rounded-sm hover:border-cream/60 transition-colors duration-500" />
             </div>
           </div>
 
@@ -75,16 +71,16 @@ export function Footer() {
             </div>
             <ul className="space-y-2.5 text-sm text-cream/55">
               <li>
-                <a href="#" className="hover:text-cream transition-colors duration-300">
+                <a href="/terms/" className="hover:text-cream transition-colors duration-300">
                   Terms of Use
                 </a>
               </li>
               <li>
-                <a href="#" className="hover:text-cream transition-colors duration-300">
+                <a href="/privacy/" className="hover:text-cream transition-colors duration-300">
                   Privacy Policy
                 </a>
               </li>
-              <li>Questions: hello@uatc.travel</li>
+              <li>Questions: info@ideservepage1.com</li>
             </ul>
           </div>
         </div>

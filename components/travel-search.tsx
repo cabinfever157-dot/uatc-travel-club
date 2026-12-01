@@ -33,9 +33,6 @@ declare global {
   }
 }
 
-const SDK_URL =
-  process.env.NEXT_PUBLIC_ACCESS_TRAVEL_SDK_URL ??
-  "https://booking.accessdevelopment-stage.com/scripts/travel.client.v2.js";
 
 const PRODUCTS: Array<{
   view: TravelView;
@@ -50,15 +47,6 @@ const PRODUCTS: Array<{
   { view: "parks", label: "Parks", icon: FerrisWheel },
 ];
 
-function getMemberKey() {
-  const storageKey = "uatc_access_member_key";
-  const existing = window.localStorage.getItem(storageKey);
-  if (existing && /^[a-zA-Z0-9_-]{1,255}$/.test(existing)) return existing;
-
-  const memberKey = `uatc_${window.crypto.randomUUID().replaceAll("-", "_")}`;
-  window.localStorage.setItem(storageKey, memberKey);
-  return memberKey;
-}
 
 function keepTravelScrollPosition(container: HTMLElement) {
   let restoreScrollSetting: (() => void) | undefined;
@@ -92,7 +80,8 @@ function keepTravelScrollPosition(container: HTMLElement) {
   };
 }
 
-export function TravelSearch() {
+export function TravelSearch({ accessToken, live }: { accessToken: string; live: boolean }) {
+  const SDK_URL = live ? "https://booking.accessdevelopment.com/scripts/travel.client.v2.js" : "https://booking.accessdevelopment-stage.com/scripts/travel.client.v2.js";
   const [status, setStatus] = useState<TravelStatus>("checking");
   const [message, setMessage] = useState("");
   const [canLoadSdk, setCanLoadSdk] = useState(false);
@@ -133,8 +122,7 @@ export function TravelSearch() {
     try {
       const response = await fetch("/.netlify/functions/travel-token", {
         method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ memberKey: getMemberKey() }),
+        headers: { Authorization: "Bearer " + accessToken },
         cache: "no-store",
       });
       const data = (await response.json()) as { session_token?: string; error?: string };
@@ -173,7 +161,7 @@ export function TravelSearch() {
       setMessage(error instanceof Error ? error.message : "Travel search is unavailable.");
       setCanRetry(!started.current);
     }
-  }, []);
+  }, [accessToken]);
 
   return (
     <section className="relative bg-cream text-ink py-20 md:py-28 overflow-hidden">
@@ -200,7 +188,7 @@ export function TravelSearch() {
         }}
       />
 
-      <div className="relative max-w-[1500px] mx-auto px-4 sm:px-6 lg:px-8">
+      <div className="relative mx-auto w-[max(96%,320px)] max-w-full">
         <motion.div
           initial={{ opacity: 0, y: 28 }}
           whileInView={{ opacity: 1, y: 0 }}
@@ -244,7 +232,7 @@ export function TravelSearch() {
           <TravelStripe a="#c8102e" b="#0a0a0a" className="h-2.5 w-full" />
           <div
             id="access-travel-client"
-            className="w-full min-h-[630px] md:min-h-[80vh]"
+            className="w-full min-h-[max(600px,80dvh)]"
             aria-busy={status === "checking" || status === "connecting"}
           />
 

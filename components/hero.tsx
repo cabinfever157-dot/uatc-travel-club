@@ -99,8 +99,7 @@ export function Hero() {
             transition={{ duration: 0.8, delay: 1.7 }}
             className="mt-6 text-sm text-cream/60"
           >
-            Members save an average of $250 per trip. First trips fill fast —
-            seats are held for members.
+            Explore game weekends, reunions, and member travel options.
           </motion.p>
         </div>
 

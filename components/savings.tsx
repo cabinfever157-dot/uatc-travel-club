@@ -60,9 +60,9 @@ export function Savings() {
             </span>
           </div>
           <h2 className="font-display text-[clamp(2.2rem,4.5vw,3.8rem)] text-cream leading-[1.02] max-w-3xl">
-            MEMBERSHIP PAYS FOR ITSELF
+            PLAN YOUR NEXT
             <br />
-            <span className="text-red">ON THE FIRST TRIP.</span>
+            <span className="text-red">ALUMNI WEEKEND.</span>
           </h2>
         </motion.div>
 
@@ -81,7 +81,7 @@ export function Savings() {
                 className="absolute top-0 left-0 h-1 w-10 travel-stripe-h opacity-80"
               />
               <div className="font-display text-4xl md:text-5xl text-cream">
-                <FlipNumber value={s.value} prefix={s.prefix ?? ""} suffix={s.suffix} />
+                <FlipNumber value={s.value} prefix="" suffix={s.suffix} />
               </div>
               <div className="mt-2 text-[11px] font-bold tracking-[0.16em] uppercase text-cream/50">
                 {s.label}
@@ -127,14 +127,12 @@ export function Savings() {
               style={{ background: "radial-gradient(circle, rgba(200,16,46,0.22), transparent 70%)" }}
             />
             <div className="font-display text-3xl md:text-4xl text-cream leading-[1.05]">
-              $250 BACK
+              COMPARE RATES
               <br />
-              <span className="text-red">ON AVERAGE, PER TRIP.</span>
+              <span className="text-red">FOR YOUR TRIP.</span>
             </div>
             <p className="mt-3 text-sm text-cream/70 leading-relaxed max-w-md">
-              Group rates members can&apos;t get booking alone — negotiated
-              hotels, coach seats, game blocks, and dinners, all in one
-              sign-up.
+              Check current availability and review the total price and booking conditions before reserving.
             </p>
             <a
               href={CTA_URL}

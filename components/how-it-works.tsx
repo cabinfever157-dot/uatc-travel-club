@@ -1,9 +1,11 @@
 "use client";
 
+import { AccountLink } from "@/components/club-auth";
+
 import { useRef } from "react";
 import { motion, useInView } from "framer-motion";
 import { TravelStripe } from "@/components/brand";
-import { CTA_URL, SIGN_IN_URL } from "@/lib/uatc";
+import { CTA_URL } from "@/lib/uatc";
 
 const STEPS = [
   {
@@ -102,13 +104,7 @@ export function HowItWorks() {
                 >
                   Join the Club
                 </a>
-                <a
-                  href={SIGN_IN_URL}
-                  onClick={(e) => SIGN_IN_URL === "#" && e.preventDefault()}
-                  className="inline-flex items-center justify-center font-display uppercase tracking-wider text-base text-cream/80 border border-cream/25 px-8 py-4 rounded-sm transition-all duration-500 hover:border-cream/60 hover:text-white"
-                >
-                  Sign In
-                </a>
+                <AccountLink className="inline-flex items-center justify-center font-display uppercase tracking-wider text-base text-cream/80 border border-cream/25 px-8 py-4 rounded-sm transition-all duration-500 hover:border-cream/60 hover:text-white" />
               </div>
             </div>
             <div className="hidden md:block" aria-hidden>

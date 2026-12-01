@@ -1,9 +1,11 @@
 "use client";
 
+import { AccountLink } from "@/components/club-auth";
+
 import { useEffect, useRef, useState } from "react";
 import { animate, motion, type Variants } from "framer-motion";
 import { Menu, X } from "lucide-react";
-import { CTA_URL, SIGN_IN_URL } from "@/lib/uatc";
+import { CTA_URL } from "@/lib/uatc";
 
 const links = [
   { id: "travel", label: "Search Travel" },
@@ -168,12 +170,7 @@ export function Nav() {
                   {l.label}
                 </button>
               ))}
-              <a
-                href={SIGN_IN_URL}
-                className="rounded-full px-3.5 py-2 text-sm font-semibold text-cream/60 transition-colors duration-200 hover:text-cream"
-              >
-                Sign In
-              </a>
+              <AccountLink className="rounded-full px-3.5 py-2 text-sm font-semibold text-cream/60 transition-colors duration-200 hover:text-cream" />
             </div>
 
             <div
@@ -231,12 +228,7 @@ export function Nav() {
               </button>
             ))}
             <div className="flex gap-3 pt-2">
-              <a
-                href={SIGN_IN_URL}
-                className="flex-1 text-center border border-cream/30 text-cream px-4 py-2.5 rounded-sm font-semibold"
-              >
-                Sign In
-              </a>
+              <AccountLink className="flex-1 text-center border border-cream/30 text-cream px-4 py-2.5 rounded-sm font-semibold" />
               <a
                 href={CTA_URL}
                 onClick={() => setOpen(false)}
