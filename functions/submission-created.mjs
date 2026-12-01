@@ -1,7 +1,7 @@
+import { archiveLead } from "../server/lead-archive.mjs";
 import { getStore } from "@netlify/blobs";
 
 const FORM_NAME = "uatc-membership";
-const FILE_NAME = "uatc-signups.txt";
 
 export default async function archiveSignup(request) {
   const { payload } = await request.json();
@@ -15,28 +15,13 @@ export default async function archiveSignup(request) {
     return new Response(null, { status: 204 });
   }
 
-  const store = getStore({ name: "uatc-leads", consistency: "strong" });
-  const record = JSON.stringify({
-    id,
-    submittedAt,
-    firstName: firstName.trim(),
-    lastName: lastName.trim(),
-    email: email.trim(),
-  });
-  const recordPrefix = `{"id":${JSON.stringify(id)},`;
-
-  // Conditional writes preserve both signups when two requests arrive together.
-  for (let attempt = 0; attempt < 8; attempt++) {
-    const previous = await store.getWithMetadata(FILE_NAME);
-    const contents = previous?.data ?? "";
-    if (contents.split("\n").some((line) => line.startsWith(recordPrefix))) {
-      return new Response(null, { status: 204 });
-    }
-
-    const condition = previous ? { onlyIfMatch: previous.etag } : { onlyIfNew: true };
-    const result = await store.set(FILE_NAME, `${contents}${record}\n`, condition);
-    if (result.modified) return new Response(null, { status: 204 });
+  // Membership has already archived this lead before requesting the email notification.
+  const identity = data["member-account"];
+  if (typeof identity === "string" && /^[a-f0-9-]{36}$/i.test(identity)) {
+    const store = getStore({ name: "uatc-members", consistency: "strong" });
+    const profile = await store.get("profiles/" + identity, { type: "json" });
+    if (profile?.id === data["member-reference"] && profile.email === email && profile.firstName === firstName && profile.lastName === lastName) return new Response(null, { status: 204 });
   }
-
-  throw new Error("The UATC signup archive was busy. The original submission is in Netlify Forms.");
+  await archiveLead({id, submittedAt, firstName, lastName, email});
+  return new Response(null, { status: 204 });
 }

@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { Anton, Archivo } from "next/font/google";
 import "./globals.css";
+import { ClubAuth } from "@/components/club-auth";
 
 const anton = Anton({
   weight: "400",
@@ -16,7 +17,7 @@ const archivo = Archivo({
 export const metadata: Metadata = {
   title: "University Alumni Travel Club — Group Travel for Alumni",
   description:
-    "Alumni group travel, football weekends, and reunion trips — with your people, in your colors. Members save on every trip. Join the University Alumni Travel Club.",
+    "Alumni group travel, football weekends, and reunion trips — with your people, in your colors. Join the University Alumni Travel Club.",
   keywords: [
     "alumni travel",
     "alumni trips",
@@ -38,7 +39,7 @@ export default function RootLayout({
 }: Readonly<{ children: React.ReactNode }>) {
   return (
     <html lang="en" className={`${anton.variable} ${archivo.variable}`}>
-      <body>{children}</body>
+      <body><ClubAuth>{children}</ClubAuth></body>
     </html>
   );
 }

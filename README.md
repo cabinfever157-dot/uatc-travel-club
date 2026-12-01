@@ -37,7 +37,7 @@ Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/bui
 # Access travel search
 
 The homepage embeds the Access Development Travel Client SDK. Session tokens are created by
-`POST /api/travel-token`, so the long-lived Access API key remains server-side.
+`POST /.netlify/functions/travel-token`, so the long-lived Access API key remains server-side.
 
 For local development, copy `.env.example` to `.env.local` and set `ACCESS_API_KEY`. Add the same
 variables in Netlify for the deployed site. Access must whitelist every staging and production
@@ -50,3 +50,9 @@ The current defaults use Access' staging authentication endpoint and staging SDK
 Netlify Forms collects `uatc-membership` submissions. The `submission-created` function copies verified signups into the private `uatc-leads` store. Each line of `uatc-signups.txt` contains one JSON record with the submission ID, date, first name, last name, and email address.
 
 Download the file in Netlify under **Data & storage → Blobs → uatc-leads**. Earlier submissions are available under **Forms → uatc-membership**. Manage email copies under **Forms → Submission notifications**.
+
+## Member access
+
+PropelAuth authenticates UATC at https://auth.uatcgo.com. Production email confirmation is required. The Netlify membership function stores a profile and terms receipt in the private uatc-members store keyed by the verified PropelAuth user ID. It archives verified profiles directly and forwards the signup to the existing Netlify form for email notification. Browser flags and legacy lead submissions cannot authorize travel.
+
+Booking defaults to review. Each private reviewer invitation binds once to an authenticated profile through an atomic Netlify Blobs claim. Only SHA-256 digests are in source control. Use separate invitations for the two Access reviewers and the internal demo. Removing an unused digest revokes that invitation. To revoke redeemed access, suspend the corresponding profile. Set UATC_REVIEWER_IDS to comma-separated UATC PropelAuth user UUIDs of individually authorized reviewers. Review sessions use Access staging. Once Access gives written approval, configure its production ACCESS_API_KEY, assigned UATC_ACCESS_CLIENT_ID, and UATC_ACCESS_RELEASE=approved. Grant individual access with UATC_APPROVED_MEMBER_IDS, or preapprove an invited member before signup with UATC_APPROVED_EMAILS (verified addresses only). Set UATC_ENROLLMENT=open only if Access confirms all verified club members qualify. Redeploy after changing Netlify function variables. Keep two separately controlled reviewer logins active and give the reviewers their own activation links.
