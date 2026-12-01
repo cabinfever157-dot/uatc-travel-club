@@ -1,6 +1,6 @@
 // UATC site data — single source of truth
 export const CTA_URL = "#join-club";
-export const SIGN_IN_URL = "#";
+
 
 export type Conf = "B1G" | "SEC" | "P12";
 
@@ -155,7 +155,7 @@ export const STATS = [
   { value: 12, suffix: "", label: "Partner Conferences" },
   { value: 40, suffix: "+", label: "Trips a Year" },
   { value: 4800, suffix: "+", label: "Alumni Travelers" },
-  { value: 250, prefix: "$", suffix: "", label: "Avg. Member Savings / Trip" },
+  { value: 6, suffix: "", label: "Booking Categories" },
 ];
 
 export const SAVINGS_POINTS = [
