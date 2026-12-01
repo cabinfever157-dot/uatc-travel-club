@@ -38,7 +38,7 @@ export function bookingAccess(user, profile, reviewer = false, env = process.env
 export function memberState(user, profile, reviewer) {
   if (!profile || profile.policyVersion !== POLICY_VERSION) return "profile";
   if (profile.suspended) return "suspended";
-  return bookingAccess(user, profile, reviewer) ? "active" : "pending";
+  return bookingAccess(user, profile, reviewer) ? "active" : "club";
 }
 
 // Serialize lead forwarding across retries and concurrent tabs. A temporary failure
