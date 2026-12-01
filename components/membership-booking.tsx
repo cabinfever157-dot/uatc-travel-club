@@ -26,6 +26,7 @@ function readInvite() {
   const fromLink = /^#join-club\?invite=([a-zA-Z0-9_-]{43})$/.exec(window.location.hash)?.[1];
   if (fromLink) {
     try { sessionStorage.setItem(inviteKey, fromLink); history.replaceState(null, "", "#join-club"); } catch {}
+    document.getElementById("join-club")?.scrollIntoView({ block: "start" });
     return fromLink;
   }
   try { return sessionStorage.getItem(inviteKey); } catch { return null; }
@@ -38,10 +39,10 @@ function finishInvite(data: Membership) {
 
 export function MembershipBooking() {
   const auth = useAuthInfo();
-  return <MembershipPanel key={auth.user?.userId || "guest"} token={auth.accessToken || ""} email={auth.user?.email || ""} loading={auth.loading} />;
+  return <MembershipPanel key={auth.user?.userId || "guest"} token={auth.accessToken || ""} email={auth.user?.email || ""} />;
 }
 
-function MembershipPanel({ token, email, loading }: { token: string; email: string; loading: boolean }) {
+function MembershipPanel({ token, email }: { token: string; email: string }) {
   const [member, setMember] = useState<Membership | null>(null);
   const [error, setError] = useState("");
   const [busy, setBusy] = useState(false);
@@ -98,7 +99,7 @@ function MembershipPanel({ token, email, loading }: { token: string; email: stri
             <TravelStripe a="#c8102e" b="#0a0a0a" className="h-2.5 w-full"/>
             <div className="p-6 sm:p-8">
               <h3 className="font-display text-3xl uppercase">{member?.state === "pending" ? "Membership received" : "Join the Club"}</h3>
-              {loading ? <p role="status">Checking your account…</p> : !token ?
+              {!token ?
                 <><p className="mt-3">Create your free account, verify your email, and complete your membership.</p>
                   <p className="mt-2 text-sm">Read our <a href="/terms/" className="underline">Terms of Use</a> and <a href="/privacy/" className="underline">Privacy Policy</a>.</p>
                   <a href={AUTH_URL + "/signup"} className={button}>Create my account</a>
